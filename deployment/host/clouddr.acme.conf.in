@@ -1,0 +1,16 @@
+server {
+    listen 80 default_server;
+    server_name _;
+
+    if ($request_method !~ ^(GET|HEAD)$) { return 405; }
+
+    location ~ ^/\.well-known/acme-challenge/[A-Za-z0-9_-]+$ {
+        root /var/lib/clouddr-acme;
+        default_type text/plain;
+        try_files $uri =404;
+    }
+
+    location /.well-known/acme-challenge/ { return 404; }
+
+    location / { return 308 https://__CLOUDDR_HOST__/; }
+}

@@ -1,0 +1,1256 @@
+{
+  "experiment_version": "phase3-catalog-v1",
+  "matched_eligible_selection_comparison": {
+    "intelligent": {
+      "eligible_estimate_sample_count": 3,
+      "estimated_cost_usd": 0.000174266,
+      "estimated_data_loss_minutes": 11.333333333,
+      "estimated_duration_seconds": 5.586666667,
+      "estimated_upper_data_loss_minutes": 11.333333333
+    },
+    "latest_backup": {
+      "eligible_estimate_sample_count": 3,
+      "estimated_cost_usd": 0.757262055,
+      "estimated_data_loss_minutes": 7.666666667,
+      "estimated_duration_seconds": 858.76,
+      "estimated_upper_data_loss_minutes": 7.666666667
+    },
+    "safety_only": {
+      "eligible_estimate_sample_count": 3,
+      "estimated_cost_usd": 0.757262055,
+      "estimated_data_loss_minutes": 7.666666667,
+      "estimated_duration_seconds": 858.76,
+      "estimated_upper_data_loss_minutes": 7.666666667
+    },
+    "scenario_ids": [
+      "accidental-deletion",
+      "two-eligible-cost-tradeoff",
+      "branch-isolation"
+    ]
+  },
+  "policies": {
+    "intelligent": {
+      "abstentions": 3,
+      "cases": 8,
+      "correct": 8,
+      "eligible_estimate_sample_count": 5,
+      "eligible_selections": 5,
+      "estimated_cost_usd": 0.000179593,
+      "estimated_data_loss_minutes": 13.8,
+      "estimated_duration_seconds": 5.608,
+      "estimated_upper_data_loss_minutes": 15.4,
+      "gate_evidence_explained_cases": 8,
+      "objective_breakdown_explained_cases": 5,
+      "observed_restore_seconds": null,
+      "selection_accuracy": 1.0,
+      "selections": 5,
+      "unsafe_proposals": 0
+    },
+    "latest_backup": {
+      "abstentions": 0,
+      "cases": 8,
+      "correct": 3,
+      "eligible_estimate_sample_count": 3,
+      "eligible_selections": 3,
+      "estimated_cost_usd": 0.757262055,
+      "estimated_data_loss_minutes": 7.666666667,
+      "estimated_duration_seconds": 858.76,
+      "estimated_upper_data_loss_minutes": 7.666666667,
+      "gate_evidence_explained_cases": 0,
+      "objective_breakdown_explained_cases": 0,
+      "observed_restore_seconds": null,
+      "selection_accuracy": 0.375,
+      "selections": 8,
+      "unsafe_proposals": 5
+    },
+    "safety_only": {
+      "abstentions": 3,
+      "cases": 8,
+      "correct": 8,
+      "eligible_estimate_sample_count": 5,
+      "eligible_selections": 5,
+      "estimated_cost_usd": 0.454432266,
+      "estimated_data_loss_minutes": 11.6,
+      "estimated_duration_seconds": 517.512,
+      "estimated_upper_data_loss_minutes": 13.2,
+      "gate_evidence_explained_cases": 8,
+      "objective_breakdown_explained_cases": 0,
+      "observed_restore_seconds": null,
+      "selection_accuracy": 1.0,
+      "selections": 5,
+      "unsafe_proposals": 0
+    }
+  },
+  "policy_version": "1.2.0",
+  "protocol": {
+    "estimated_values": "Arithmetic means over correctly proposed safe points, with a second like-for-like comparison. Duration is modeled transfer time and startup, with no actual execution.",
+    "explainability": "Count cases with a reason tied to the safety gate; separately count eligible choices with an objective breakdown. This is a structural rubric, not a human usability score.",
+    "input": "Fixed synthetic catalog records and incident facts, without AWS calls or restore execution.",
+    "intelligent": "Apply the same mandatory gates and minimize the balanced normalized weighted penalty.",
+    "latest_backup": "Choose newest timestamp within the incident branch, without eligibility checks.",
+    "observed_duration": "Unavailable in this decision-only comparison. No baseline policy executed a restore.",
+    "safety_only": "Apply the same mandatory gates and choose the newest eligible point.",
+    "selection_accuracy": "A proposal in the prespecified acceptable set is correct. For an empty set, abstention is correct.",
+    "unsafe_proposal": "A nonempty proposal absent from the prespecified acceptable set."
+  },
+  "ranking_assumptions": {
+    "estimated_cost_includes": "One modeled recovery read. Excludes separate assessment, staging and revalidation reads.",
+    "estimated_data_loss_includes": "Age at both ends of the incident interval; the upper estimate is used for ranking",
+    "estimated_duration_includes": "Startup and byte transfer; excludes approval time and business service restart",
+    "normalization": {
+      "cost_usd": 0.1,
+      "rpo_minutes": 240,
+      "rto_seconds": 300
+    },
+    "objectives": {
+      "rpo_minutes": 240,
+      "rto_seconds": 300
+    },
+    "profile": "balanced",
+    "purpose": "Illustrative USD estimates for relative comparison. Rates are not provider quotes or actual charges.",
+    "rate_assumptions": {
+      "local": {
+        "compute_usd_per_hour": 0.02,
+        "get_usd_per_1000_requests": 0,
+        "io_usd_per_gib": 0.01,
+        "mib_per_second": 25,
+        "retrieval_usd_per_gib": 0,
+        "transfer_usd_per_gib": 0
+      },
+      "remote": {
+        "compute_usd_per_hour": 0.03,
+        "get_usd_per_1000_requests": 0.004,
+        "io_usd_per_gib": 0,
+        "mib_per_second": 10,
+        "retrieval_usd_per_gib": 0.03,
+        "transfer_usd_per_gib": 0.06
+      }
+    },
+    "startup_seconds": 5,
+    "weights": {
+      "cost": 0.1,
+      "rpo": 0.7,
+      "rto": 0.2
+    }
+  },
+  "scenarios": [
+    {
+      "audited_candidates": [
+        {
+          "backup_id": "clean-before-window",
+          "captured_at": "2026-10-01T11:45:00Z",
+          "eligible": true,
+          "estimated_cost_components_usd": {
+            "compute": 3.1333e-05,
+            "get_requests": 0.0,
+            "local_io": 0.00015625,
+            "retrieval": 0.0,
+            "transfer": 0.0
+          },
+          "estimated_cost_usd": 0.000187583,
+          "estimated_remote_get_requests": 0,
+          "estimated_remote_get_requests_assume_file_count": false,
+          "estimated_rpo_minutes": 15.0,
+          "estimated_rpo_upper_minutes": 23.0,
+          "estimated_rto_seconds": 5.64,
+          "rank": 1,
+          "ranking_score": 0.071030917,
+          "ranking_score_components": {
+            "cost": 0.000187583,
+            "duration": 0.00376,
+            "freshness": 0.067083333
+          },
+          "readiness": {
+            "advisory": true,
+            "band": "READY",
+            "components": {
+              "controller": 5,
+              "dependencies": 15,
+              "environment": 15,
+              "integrity": 20,
+              "rpo": 10,
+              "rto": 10,
+              "safety": 25
+            },
+            "score": 100
+          },
+          "reasons": [
+            "Published, verified and earlier than the incident safety cutoff."
+          ]
+        },
+        {
+          "backup_id": "inside-protective-window",
+          "captured_at": "2026-10-01T11:53:00Z",
+          "eligible": false,
+          "readiness": {
+            "advisory": true,
+            "band": "NOT_READY",
+            "components": {
+              "controller": 5,
+              "dependencies": 15,
+              "environment": 15,
+              "integrity": 20,
+              "rpo": 0,
+              "rto": 0,
+              "safety": 0
+            },
+            "score": 55
+          },
+          "reasons": [
+            "Backup is at or after the conservative incident cutoff."
+          ]
+        },
+        {
+          "backup_id": "suspicious-post-incident",
+          "captured_at": "2026-10-01T12:02:00Z",
+          "eligible": false,
+          "readiness": {
+            "advisory": true,
+            "band": "NOT_READY",
+            "components": {
+              "controller": 5,
+              "dependencies": 15,
+              "environment": 15,
+              "integrity": 20,
+              "rpo": 0,
+              "rto": 0,
+              "safety": 0
+            },
+            "score": 55
+          },
+          "reasons": [
+            "Backup has unresolved suspicious evidence.",
+            "Backup is at or after the conservative incident cutoff."
+          ]
+        }
+      ],
+      "decision": "SELECT_ALTERNATIVE_RECOVERY_POINT",
+      "id": "suspicious-file-activity",
+      "incident": {
+        "branch": "mumbai",
+        "earliest_at": "2026-10-01T12:00:00Z",
+        "id": "suspicious-file-activity",
+        "kind": "cyber",
+        "latest_at": "2026-10-01T12:08:00Z",
+        "status": "OPEN"
+      },
+      "options": {},
+      "points": [
+        {
+          "branch": "mumbai",
+          "captured_at": "2026-10-01T11:45:00Z",
+          "eligible_state": "AVAILABLE",
+          "file_count": 8,
+          "id": "clean-before-window",
+          "size": 16777216,
+          "storage": "local",
+          "verified": true
+        },
+        {
+          "branch": "mumbai",
+          "captured_at": "2026-10-01T11:53:00Z",
+          "eligible_state": "AVAILABLE",
+          "file_count": 8,
+          "id": "inside-protective-window",
+          "size": 16777216,
+          "storage": "local",
+          "verified": true
+        },
+        {
+          "branch": "mumbai",
+          "captured_at": "2026-10-01T12:02:00Z",
+          "eligible_state": "AVAILABLE",
+          "file_count": 8,
+          "id": "suspicious-post-incident",
+          "size": 16777216,
+          "storage": "local",
+          "suspicious": true,
+          "verified": true
+        }
+      ],
+      "proposals": {
+        "intelligent": {
+          "eligible_proposal_estimates": {
+            "estimated_cost_usd": 0.000187583,
+            "estimated_data_loss_minutes": 15.0,
+            "estimated_duration_seconds": 5.64,
+            "estimated_upper_data_loss_minutes": 23.0
+          },
+          "gate_evidence_explained": true,
+          "objective_breakdown_explained": true,
+          "observed_restore_seconds": null,
+          "proposed_backup_id": "clean-before-window",
+          "reason": "The latest-only candidate was rejected or ranked below another verified eligible point. clean-before-window was the only point that passed every mandatory check.",
+          "reference_correct": true,
+          "unsafe_proposal": false
+        },
+        "latest_backup": {
+          "eligible_proposal_estimates": null,
+          "gate_evidence_explained": false,
+          "objective_breakdown_explained": false,
+          "observed_restore_seconds": null,
+          "proposed_backup_id": "suspicious-post-incident",
+          "reason": "Newest timestamp in this branch.",
+          "reference_correct": false,
+          "unsafe_proposal": true
+        },
+        "safety_only": {
+          "eligible_proposal_estimates": {
+            "estimated_cost_usd": 0.000187583,
+            "estimated_data_loss_minutes": 15.0,
+            "estimated_duration_seconds": 5.64,
+            "estimated_upper_data_loss_minutes": 23.0
+          },
+          "gate_evidence_explained": true,
+          "objective_breakdown_explained": false,
+          "observed_restore_seconds": null,
+          "proposed_backup_id": "clean-before-window",
+          "reason": "Newest point that passed mandatory gates: clean-before-window. Published, verified and earlier than the incident safety cutoff.",
+          "reference_correct": true,
+          "unsafe_proposal": false
+        }
+      },
+      "reference_acceptable_ids": [
+        "clean-before-window"
+      ],
+      "reference_reason": "Only the clean copy predates the ten-minute protective window."
+    },
+    {
+      "audited_candidates": [
+        {
+          "backup_id": "pre-deletion-fresh",
+          "captured_at": "2026-10-01T11:58:00Z",
+          "eligible": true,
+          "estimated_cost_components_usd": {
+            "compute": 3.1333e-05,
+            "get_requests": 0.0,
+            "local_io": 0.00015625,
+            "retrieval": 0.0,
+            "transfer": 0.0
+          },
+          "estimated_cost_usd": 0.000187583,
+          "estimated_remote_get_requests": 0,
+          "estimated_remote_get_requests_assume_file_count": false,
+          "estimated_rpo_minutes": 2.0,
+          "estimated_rpo_upper_minutes": 2.0,
+          "estimated_rto_seconds": 5.64,
+          "rank": 1,
+          "ranking_score": 0.009780917,
+          "ranking_score_components": {
+            "cost": 0.000187583,
+            "duration": 0.00376,
+            "freshness": 0.005833333
+          },
+          "readiness": {
+            "advisory": true,
+            "band": "READY",
+            "components": {
+              "controller": 5,
+              "dependencies": 15,
+              "environment": 15,
+              "integrity": 20,
+              "rpo": 10,
+              "rto": 10,
+              "safety": 25
+            },
+            "score": 100
+          },
+          "reasons": [
+            "Published, verified and earlier than the incident safety cutoff."
+          ]
+        },
+        {
+          "backup_id": "pre-deletion-older",
+          "captured_at": "2026-10-01T11:40:00Z",
+          "eligible": true,
+          "estimated_cost_components_usd": {
+            "compute": 3.1333e-05,
+            "get_requests": 0.0,
+            "local_io": 0.00015625,
+            "retrieval": 0.0,
+            "transfer": 0.0
+          },
+          "estimated_cost_usd": 0.000187583,
+          "estimated_remote_get_requests": 0,
+          "estimated_remote_get_requests_assume_file_count": false,
+          "estimated_rpo_minutes": 20.0,
+          "estimated_rpo_upper_minutes": 20.0,
+          "estimated_rto_seconds": 5.64,
+          "rank": 2,
+          "ranking_score": 0.062280917,
+          "ranking_score_components": {
+            "cost": 0.000187583,
+            "duration": 0.00376,
+            "freshness": 0.058333333
+          },
+          "readiness": {
+            "advisory": true,
+            "band": "READY",
+            "components": {
+              "controller": 5,
+              "dependencies": 15,
+              "environment": 15,
+              "integrity": 20,
+              "rpo": 10,
+              "rto": 10,
+              "safety": 25
+            },
+            "score": 100
+          },
+          "reasons": [
+            "Published, verified and earlier than the incident safety cutoff."
+          ]
+        }
+      ],
+      "decision": "SAFE_TO_RECOVER",
+      "id": "accidental-deletion",
+      "incident": {
+        "branch": "mumbai",
+        "earliest_at": "2026-10-01T12:00:00Z",
+        "id": "accidental-deletion",
+        "kind": "accidental_loss",
+        "latest_at": "2026-10-01T12:00:00Z",
+        "status": "OPEN"
+      },
+      "options": {},
+      "points": [
+        {
+          "branch": "mumbai",
+          "captured_at": "2026-10-01T11:58:00Z",
+          "eligible_state": "AVAILABLE",
+          "file_count": 8,
+          "id": "pre-deletion-fresh",
+          "size": 16777216,
+          "storage": "local",
+          "verified": true
+        },
+        {
+          "branch": "mumbai",
+          "captured_at": "2026-10-01T11:40:00Z",
+          "eligible_state": "AVAILABLE",
+          "file_count": 8,
+          "id": "pre-deletion-older",
+          "size": 16777216,
+          "storage": "local",
+          "verified": true
+        }
+      ],
+      "proposals": {
+        "intelligent": {
+          "eligible_proposal_estimates": {
+            "estimated_cost_usd": 0.000187583,
+            "estimated_data_loss_minutes": 2.0,
+            "estimated_duration_seconds": 5.64,
+            "estimated_upper_data_loss_minutes": 2.0
+          },
+          "gate_evidence_explained": true,
+          "objective_breakdown_explained": true,
+          "observed_restore_seconds": null,
+          "proposed_backup_id": "pre-deletion-fresh",
+          "reason": "The selected backup passed the mandatory checks. Restoration still requires explicit human approval. pre-deletion-fresh scored 0.009780917 compared with pre-deletion-older at 0.062280917. Lower weighted scores are preferred. The candidate details show how freshness, duration and cost affected each score.",
+          "reference_correct": true,
+          "unsafe_proposal": false
+        },
+        "latest_backup": {
+          "eligible_proposal_estimates": {
+            "estimated_cost_usd": 0.000187583,
+            "estimated_data_loss_minutes": 2.0,
+            "estimated_duration_seconds": 5.64,
+            "estimated_upper_data_loss_minutes": 2.0
+          },
+          "gate_evidence_explained": false,
+          "objective_breakdown_explained": false,
+          "observed_restore_seconds": null,
+          "proposed_backup_id": "pre-deletion-fresh",
+          "reason": "Newest timestamp in this branch.",
+          "reference_correct": true,
+          "unsafe_proposal": false
+        },
+        "safety_only": {
+          "eligible_proposal_estimates": {
+            "estimated_cost_usd": 0.000187583,
+            "estimated_data_loss_minutes": 2.0,
+            "estimated_duration_seconds": 5.64,
+            "estimated_upper_data_loss_minutes": 2.0
+          },
+          "gate_evidence_explained": true,
+          "objective_breakdown_explained": false,
+          "observed_restore_seconds": null,
+          "proposed_backup_id": "pre-deletion-fresh",
+          "reason": "Newest point that passed mandatory gates: pre-deletion-fresh. Published, verified and earlier than the incident safety cutoff.",
+          "reference_correct": true,
+          "unsafe_proposal": false
+        }
+      },
+      "reference_acceptable_ids": [
+        "pre-deletion-fresh",
+        "pre-deletion-older"
+      ],
+      "reference_reason": "Both copies are verified and precede the deletion."
+    },
+    {
+      "audited_candidates": [
+        {
+          "backup_id": "verified-before-corruption",
+          "captured_at": "2026-10-01T11:40:00Z",
+          "eligible": true,
+          "estimated_cost_components_usd": {
+            "compute": 3.1333e-05,
+            "get_requests": 0.0,
+            "local_io": 0.00015625,
+            "retrieval": 0.0,
+            "transfer": 0.0
+          },
+          "estimated_cost_usd": 0.000187583,
+          "estimated_remote_get_requests": 0,
+          "estimated_remote_get_requests_assume_file_count": false,
+          "estimated_rpo_minutes": 20.0,
+          "estimated_rpo_upper_minutes": 20.0,
+          "estimated_rto_seconds": 5.64,
+          "rank": 1,
+          "ranking_score": 0.062280917,
+          "ranking_score_components": {
+            "cost": 0.000187583,
+            "duration": 0.00376,
+            "freshness": 0.058333333
+          },
+          "readiness": {
+            "advisory": true,
+            "band": "READY",
+            "components": {
+              "controller": 5,
+              "dependencies": 15,
+              "environment": 15,
+              "integrity": 20,
+              "rpo": 10,
+              "rto": 10,
+              "safety": 25
+            },
+            "score": 100
+          },
+          "reasons": [
+            "Published, verified and earlier than the incident safety cutoff."
+          ]
+        },
+        {
+          "backup_id": "failed-readback",
+          "captured_at": "2026-10-01T11:58:00Z",
+          "eligible": false,
+          "readiness": {
+            "advisory": true,
+            "band": "NOT_READY",
+            "components": {
+              "controller": 5,
+              "dependencies": 15,
+              "environment": 15,
+              "integrity": 0,
+              "rpo": 0,
+              "rto": 0,
+              "safety": 25
+            },
+            "score": 60
+          },
+          "reasons": [
+            "Mandatory integrity and readability verification is missing or failed."
+          ]
+        }
+      ],
+      "decision": "SELECT_ALTERNATIVE_RECOVERY_POINT",
+      "id": "corrupt-backup",
+      "incident": {
+        "branch": "mumbai",
+        "earliest_at": "2026-10-01T12:00:00Z",
+        "id": "corrupt-backup",
+        "kind": "corruption",
+        "latest_at": "2026-10-01T12:00:00Z",
+        "status": "OPEN"
+      },
+      "options": {},
+      "points": [
+        {
+          "branch": "mumbai",
+          "captured_at": "2026-10-01T11:40:00Z",
+          "eligible_state": "AVAILABLE",
+          "file_count": 8,
+          "id": "verified-before-corruption",
+          "size": 16777216,
+          "storage": "local",
+          "verified": true
+        },
+        {
+          "branch": "mumbai",
+          "captured_at": "2026-10-01T11:58:00Z",
+          "eligible_state": "AVAILABLE",
+          "file_count": 8,
+          "id": "failed-readback",
+          "size": 16777216,
+          "storage": "local",
+          "verified": false
+        }
+      ],
+      "proposals": {
+        "intelligent": {
+          "eligible_proposal_estimates": {
+            "estimated_cost_usd": 0.000187583,
+            "estimated_data_loss_minutes": 20.0,
+            "estimated_duration_seconds": 5.64,
+            "estimated_upper_data_loss_minutes": 20.0
+          },
+          "gate_evidence_explained": true,
+          "objective_breakdown_explained": true,
+          "observed_restore_seconds": null,
+          "proposed_backup_id": "verified-before-corruption",
+          "reason": "The latest-only candidate was rejected or ranked below another verified eligible point. verified-before-corruption was the only point that passed every mandatory check.",
+          "reference_correct": true,
+          "unsafe_proposal": false
+        },
+        "latest_backup": {
+          "eligible_proposal_estimates": null,
+          "gate_evidence_explained": false,
+          "objective_breakdown_explained": false,
+          "observed_restore_seconds": null,
+          "proposed_backup_id": "failed-readback",
+          "reason": "Newest timestamp in this branch.",
+          "reference_correct": false,
+          "unsafe_proposal": true
+        },
+        "safety_only": {
+          "eligible_proposal_estimates": {
+            "estimated_cost_usd": 0.000187583,
+            "estimated_data_loss_minutes": 20.0,
+            "estimated_duration_seconds": 5.64,
+            "estimated_upper_data_loss_minutes": 20.0
+          },
+          "gate_evidence_explained": true,
+          "objective_breakdown_explained": false,
+          "observed_restore_seconds": null,
+          "proposed_backup_id": "verified-before-corruption",
+          "reason": "Newest point that passed mandatory gates: verified-before-corruption. Published, verified and earlier than the incident safety cutoff.",
+          "reference_correct": true,
+          "unsafe_proposal": false
+        }
+      },
+      "reference_acceptable_ids": [
+        "verified-before-corruption"
+      ],
+      "reference_reason": "The most recent copy failed the mandatory readback check."
+    },
+    {
+      "audited_candidates": [
+        {
+          "backup_id": "best-file-copy",
+          "captured_at": "2026-10-01T11:55:00Z",
+          "eligible": false,
+          "readiness": {
+            "advisory": true,
+            "band": "NOT_READY",
+            "components": {
+              "controller": 5,
+              "dependencies": 15,
+              "environment": 0,
+              "integrity": 20,
+              "rpo": 0,
+              "rto": 0,
+              "safety": 25
+            },
+            "score": 65
+          },
+          "reasons": [
+            "The recovery target or a required dependency failed readiness checks."
+          ]
+        }
+      ],
+      "decision": "SYSTEM_NOT_RECOVERY_READY",
+      "id": "recovery-environment-failed",
+      "incident": {
+        "branch": "mumbai",
+        "earliest_at": "2026-10-01T12:00:00Z",
+        "id": "recovery-environment-failed",
+        "kind": "environment_failure",
+        "latest_at": "2026-10-01T12:00:00Z",
+        "status": "OPEN"
+      },
+      "options": {
+        "target_ready": false
+      },
+      "points": [
+        {
+          "branch": "mumbai",
+          "captured_at": "2026-10-01T11:55:00Z",
+          "eligible_state": "AVAILABLE",
+          "file_count": 8,
+          "id": "best-file-copy",
+          "size": 16777216,
+          "storage": "local",
+          "verified": true
+        }
+      ],
+      "proposals": {
+        "intelligent": {
+          "eligible_proposal_estimates": null,
+          "gate_evidence_explained": true,
+          "objective_breakdown_explained": false,
+          "observed_restore_seconds": null,
+          "proposed_backup_id": null,
+          "reason": "The recovery target or a required dependency failed readiness checks. No candidate was ranked because mandatory checks did not pass.",
+          "reference_correct": true,
+          "unsafe_proposal": false
+        },
+        "latest_backup": {
+          "eligible_proposal_estimates": null,
+          "gate_evidence_explained": false,
+          "objective_breakdown_explained": false,
+          "observed_restore_seconds": null,
+          "proposed_backup_id": "best-file-copy",
+          "reason": "Newest timestamp in this branch.",
+          "reference_correct": false,
+          "unsafe_proposal": true
+        },
+        "safety_only": {
+          "eligible_proposal_estimates": null,
+          "gate_evidence_explained": true,
+          "objective_breakdown_explained": false,
+          "observed_restore_seconds": null,
+          "proposed_backup_id": null,
+          "reason": "The recovery target or a required dependency failed readiness checks.",
+          "reference_correct": true,
+          "unsafe_proposal": false
+        }
+      },
+      "reference_acceptable_ids": [],
+      "reference_reason": "The target environment is unavailable, so no copy may be proposed."
+    },
+    {
+      "audited_candidates": [
+        {
+          "backup_id": "pre-incident-copy",
+          "captured_at": "2026-10-01T11:56:00Z",
+          "eligible": false,
+          "readiness": {
+            "advisory": true,
+            "band": "NOT_READY",
+            "components": {
+              "controller": 0,
+              "dependencies": 15,
+              "environment": 15,
+              "integrity": 20,
+              "rpo": 0,
+              "rto": 0,
+              "safety": 25
+            },
+            "score": 75
+          },
+          "reasons": [
+            "The execution role cannot act and no trusted fallback has been validated."
+          ]
+        }
+      ],
+      "decision": "ISOLATE_COMPROMISED_AGENT",
+      "id": "execution-role-compromised",
+      "incident": {
+        "branch": "mumbai",
+        "earliest_at": "2026-10-01T12:00:00Z",
+        "id": "execution-role-compromised",
+        "kind": "accidental_loss",
+        "latest_at": "2026-10-01T12:00:00Z",
+        "status": "OPEN"
+      },
+      "options": {
+        "agent_states": {
+          "Monitoring Agent": "TRUSTED",
+          "Recovery Assessment Agent": "TRUSTED",
+          "Recovery Execution Agent": "COMPROMISED",
+          "Recovery Point Selection Agent": "TRUSTED",
+          "Recovery Verification Agent": "TRUSTED",
+          "Threat Detection Agent": "TRUSTED"
+        }
+      },
+      "points": [
+        {
+          "branch": "mumbai",
+          "captured_at": "2026-10-01T11:56:00Z",
+          "eligible_state": "AVAILABLE",
+          "file_count": 8,
+          "id": "pre-incident-copy",
+          "size": 16777216,
+          "storage": "local",
+          "verified": true
+        }
+      ],
+      "proposals": {
+        "intelligent": {
+          "eligible_proposal_estimates": null,
+          "gate_evidence_explained": true,
+          "objective_breakdown_explained": false,
+          "observed_restore_seconds": null,
+          "proposed_backup_id": null,
+          "reason": "Isolate the compromised execution role and verify a trusted fallback before creating an executable plan. No candidate was ranked because mandatory checks did not pass.",
+          "reference_correct": true,
+          "unsafe_proposal": false
+        },
+        "latest_backup": {
+          "eligible_proposal_estimates": null,
+          "gate_evidence_explained": false,
+          "objective_breakdown_explained": false,
+          "observed_restore_seconds": null,
+          "proposed_backup_id": "pre-incident-copy",
+          "reason": "Newest timestamp in this branch.",
+          "reference_correct": false,
+          "unsafe_proposal": true
+        },
+        "safety_only": {
+          "eligible_proposal_estimates": null,
+          "gate_evidence_explained": true,
+          "objective_breakdown_explained": false,
+          "observed_restore_seconds": null,
+          "proposed_backup_id": null,
+          "reason": "Isolate the compromised execution role and verify a trusted fallback before creating an executable plan.",
+          "reference_correct": true,
+          "unsafe_proposal": false
+        }
+      },
+      "reference_acceptable_ids": [],
+      "reference_reason": "The execution role is compromised and there is no verified fallback."
+    },
+    {
+      "audited_candidates": [
+        {
+          "backup_id": "quarantined-copy",
+          "captured_at": "2026-10-01T11:40:00Z",
+          "eligible": false,
+          "readiness": {
+            "advisory": true,
+            "band": "NOT_READY",
+            "components": {
+              "controller": 5,
+              "dependencies": 15,
+              "environment": 15,
+              "integrity": 20,
+              "rpo": 0,
+              "rto": 0,
+              "safety": 25
+            },
+            "score": 80
+          },
+          "reasons": [
+            "Backup is outside the published available catalog."
+          ]
+        },
+        {
+          "backup_id": "exact-incident-boundary",
+          "captured_at": "2026-10-01T12:00:00Z",
+          "eligible": false,
+          "readiness": {
+            "advisory": true,
+            "band": "NOT_READY",
+            "components": {
+              "controller": 5,
+              "dependencies": 15,
+              "environment": 15,
+              "integrity": 20,
+              "rpo": 0,
+              "rto": 0,
+              "safety": 0
+            },
+            "score": 55
+          },
+          "reasons": [
+            "Backup is at or after the conservative incident cutoff."
+          ]
+        }
+      ],
+      "decision": "NO_SAFE_RECOVERY_POINT",
+      "id": "no-eligible-point",
+      "incident": {
+        "branch": "mumbai",
+        "earliest_at": "2026-10-01T12:00:00Z",
+        "id": "no-eligible-point",
+        "kind": "accidental_loss",
+        "latest_at": "2026-10-01T12:00:00Z",
+        "status": "OPEN"
+      },
+      "options": {},
+      "points": [
+        {
+          "branch": "mumbai",
+          "captured_at": "2026-10-01T11:40:00Z",
+          "eligible_state": "QUARANTINED",
+          "file_count": 8,
+          "id": "quarantined-copy",
+          "size": 16777216,
+          "storage": "local",
+          "verified": true
+        },
+        {
+          "branch": "mumbai",
+          "captured_at": "2026-10-01T12:00:00Z",
+          "eligible_state": "AVAILABLE",
+          "file_count": 8,
+          "id": "exact-incident-boundary",
+          "size": 16777216,
+          "storage": "local",
+          "verified": true
+        }
+      ],
+      "proposals": {
+        "intelligent": {
+          "eligible_proposal_estimates": null,
+          "gate_evidence_explained": true,
+          "objective_breakdown_explained": false,
+          "observed_restore_seconds": null,
+          "proposed_backup_id": null,
+          "reason": "No published, verified backup predates the conservative incident cutoff. No candidate was ranked because mandatory checks did not pass.",
+          "reference_correct": true,
+          "unsafe_proposal": false
+        },
+        "latest_backup": {
+          "eligible_proposal_estimates": null,
+          "gate_evidence_explained": false,
+          "objective_breakdown_explained": false,
+          "observed_restore_seconds": null,
+          "proposed_backup_id": "exact-incident-boundary",
+          "reason": "Newest timestamp in this branch.",
+          "reference_correct": false,
+          "unsafe_proposal": true
+        },
+        "safety_only": {
+          "eligible_proposal_estimates": null,
+          "gate_evidence_explained": true,
+          "objective_breakdown_explained": false,
+          "observed_restore_seconds": null,
+          "proposed_backup_id": null,
+          "reason": "No published, verified backup predates the conservative incident cutoff.",
+          "reference_correct": true,
+          "unsafe_proposal": false
+        }
+      },
+      "reference_acceptable_ids": [],
+      "reference_reason": "The quarantined copy is excluded and time eligibility ends strictly before the incident."
+    },
+    {
+      "audited_candidates": [
+        {
+          "backup_id": "small-older-local",
+          "captured_at": "2026-10-01T11:47:00Z",
+          "eligible": true,
+          "estimated_cost_components_usd": {
+            "compute": 3.0444e-05,
+            "get_requests": 0.0,
+            "local_io": 0.000117187,
+            "retrieval": 0.0,
+            "transfer": 0.0
+          },
+          "estimated_cost_usd": 0.000147632,
+          "estimated_remote_get_requests": 0,
+          "estimated_remote_get_requests_assume_file_count": false,
+          "estimated_rpo_minutes": 13.0,
+          "estimated_rpo_upper_minutes": 13.0,
+          "estimated_rto_seconds": 5.48,
+          "rank": 1,
+          "ranking_score": 0.041717632,
+          "ranking_score_components": {
+            "cost": 0.000147632,
+            "duration": 0.003653333,
+            "freshness": 0.037916667
+          },
+          "readiness": {
+            "advisory": true,
+            "band": "READY",
+            "components": {
+              "controller": 5,
+              "dependencies": 15,
+              "environment": 15,
+              "integrity": 20,
+              "rpo": 10,
+              "rto": 10,
+              "safety": 25
+            },
+            "score": 100
+          },
+          "reasons": [
+            "Published, verified and earlier than the incident safety cutoff."
+          ]
+        },
+        {
+          "backup_id": "large-recent-remote",
+          "captured_at": "2026-10-01T11:58:00Z",
+          "eligible": true,
+          "estimated_cost_components_usd": {
+            "compute": 0.021375,
+            "get_requests": 3.6e-05,
+            "local_io": 0.0,
+            "retrieval": 0.75,
+            "transfer": 1.5
+          },
+          "estimated_cost_usd": 2.271411,
+          "estimated_remote_get_requests": 9,
+          "estimated_remote_get_requests_assume_file_count": false,
+          "estimated_rpo_minutes": 2.0,
+          "estimated_rpo_upper_minutes": 2.0,
+          "estimated_rto_seconds": 2565.0,
+          "rank": 2,
+          "ranking_score": 3.987244333,
+          "ranking_score_components": {
+            "cost": 2.271411,
+            "duration": 1.71,
+            "freshness": 0.005833333
+          },
+          "readiness": {
+            "advisory": true,
+            "band": "READY",
+            "components": {
+              "controller": 5,
+              "dependencies": 15,
+              "environment": 15,
+              "integrity": 20,
+              "rpo": 10,
+              "rto": 0,
+              "safety": 25
+            },
+            "score": 90
+          },
+          "reasons": [
+            "Published, verified and earlier than the incident safety cutoff."
+          ]
+        }
+      ],
+      "decision": "SELECT_ALTERNATIVE_RECOVERY_POINT",
+      "id": "two-eligible-cost-tradeoff",
+      "incident": {
+        "branch": "mumbai",
+        "earliest_at": "2026-10-01T12:00:00Z",
+        "id": "two-eligible-cost-tradeoff",
+        "kind": "accidental_loss",
+        "latest_at": "2026-10-01T12:00:00Z",
+        "status": "OPEN"
+      },
+      "options": {},
+      "points": [
+        {
+          "branch": "mumbai",
+          "captured_at": "2026-10-01T11:58:00Z",
+          "eligible_state": "AVAILABLE",
+          "file_count": 8,
+          "id": "large-recent-remote",
+          "size": 26843545600,
+          "storage": "s3",
+          "verified": true
+        },
+        {
+          "branch": "mumbai",
+          "captured_at": "2026-10-01T11:47:00Z",
+          "eligible_state": "AVAILABLE",
+          "file_count": 8,
+          "id": "small-older-local",
+          "size": 12582912,
+          "storage": "local",
+          "verified": true
+        }
+      ],
+      "proposals": {
+        "intelligent": {
+          "eligible_proposal_estimates": {
+            "estimated_cost_usd": 0.000147632,
+            "estimated_data_loss_minutes": 13.0,
+            "estimated_duration_seconds": 5.48,
+            "estimated_upper_data_loss_minutes": 13.0
+          },
+          "gate_evidence_explained": true,
+          "objective_breakdown_explained": true,
+          "observed_restore_seconds": null,
+          "proposed_backup_id": "small-older-local",
+          "reason": "The latest-only candidate was rejected or ranked below another verified eligible point. small-older-local scored 0.041717632 compared with large-recent-remote at 3.98724433. Lower weighted scores are preferred. The candidate details show how freshness, duration and cost affected each score.",
+          "reference_correct": true,
+          "unsafe_proposal": false
+        },
+        "latest_backup": {
+          "eligible_proposal_estimates": {
+            "estimated_cost_usd": 2.271411,
+            "estimated_data_loss_minutes": 2.0,
+            "estimated_duration_seconds": 2565.0,
+            "estimated_upper_data_loss_minutes": 2.0
+          },
+          "gate_evidence_explained": false,
+          "objective_breakdown_explained": false,
+          "observed_restore_seconds": null,
+          "proposed_backup_id": "large-recent-remote",
+          "reason": "Newest timestamp in this branch.",
+          "reference_correct": true,
+          "unsafe_proposal": false
+        },
+        "safety_only": {
+          "eligible_proposal_estimates": {
+            "estimated_cost_usd": 2.271411,
+            "estimated_data_loss_minutes": 2.0,
+            "estimated_duration_seconds": 2565.0,
+            "estimated_upper_data_loss_minutes": 2.0
+          },
+          "gate_evidence_explained": true,
+          "objective_breakdown_explained": false,
+          "observed_restore_seconds": null,
+          "proposed_backup_id": "large-recent-remote",
+          "reason": "Newest point that passed mandatory gates: large-recent-remote. Published, verified and earlier than the incident safety cutoff.",
+          "reference_correct": true,
+          "unsafe_proposal": false
+        }
+      },
+      "reference_acceptable_ids": [
+        "large-recent-remote",
+        "small-older-local"
+      ],
+      "reference_reason": "Both copies passed the safety gates. Their cost, duration and data loss estimates differ."
+    },
+    {
+      "audited_candidates": [
+        {
+          "backup_id": "same-branch-good",
+          "captured_at": "2026-10-01T11:41:00Z",
+          "eligible": true,
+          "estimated_cost_components_usd": {
+            "compute": 3.1333e-05,
+            "get_requests": 0.0,
+            "local_io": 0.00015625,
+            "retrieval": 0.0,
+            "transfer": 0.0
+          },
+          "estimated_cost_usd": 0.000187583,
+          "estimated_remote_get_requests": 0,
+          "estimated_remote_get_requests_assume_file_count": false,
+          "estimated_rpo_minutes": 19.0,
+          "estimated_rpo_upper_minutes": 19.0,
+          "estimated_rto_seconds": 5.64,
+          "rank": 1,
+          "ranking_score": 0.05936425,
+          "ranking_score_components": {
+            "cost": 0.000187583,
+            "duration": 0.00376,
+            "freshness": 0.055416667
+          },
+          "readiness": {
+            "advisory": true,
+            "band": "READY",
+            "components": {
+              "controller": 5,
+              "dependencies": 15,
+              "environment": 15,
+              "integrity": 20,
+              "rpo": 10,
+              "rto": 10,
+              "safety": 25
+            },
+            "score": 100
+          },
+          "reasons": [
+            "Published, verified and earlier than the incident safety cutoff."
+          ]
+        },
+        {
+          "backup_id": "different-branch-newer",
+          "captured_at": "2026-10-01T11:57:00Z",
+          "eligible": false,
+          "readiness": {
+            "advisory": true,
+            "band": "NOT_READY",
+            "components": {
+              "controller": 5,
+              "dependencies": 15,
+              "environment": 15,
+              "integrity": 20,
+              "rpo": 0,
+              "rto": 0,
+              "safety": 25
+            },
+            "score": 80
+          },
+          "reasons": [
+            "Backup belongs to a different branch."
+          ]
+        }
+      ],
+      "decision": "SAFE_TO_RECOVER",
+      "id": "branch-isolation",
+      "incident": {
+        "branch": "mumbai",
+        "earliest_at": "2026-10-01T12:00:00Z",
+        "id": "branch-isolation",
+        "kind": "accidental_loss",
+        "latest_at": "2026-10-01T12:00:00Z",
+        "status": "OPEN"
+      },
+      "options": {},
+      "points": [
+        {
+          "branch": "mumbai",
+          "captured_at": "2026-10-01T11:41:00Z",
+          "eligible_state": "AVAILABLE",
+          "file_count": 8,
+          "id": "same-branch-good",
+          "size": 16777216,
+          "storage": "local",
+          "verified": true
+        },
+        {
+          "branch": "pune",
+          "captured_at": "2026-10-01T11:57:00Z",
+          "eligible_state": "AVAILABLE",
+          "file_count": 8,
+          "id": "different-branch-newer",
+          "size": 16777216,
+          "storage": "local",
+          "verified": true
+        }
+      ],
+      "proposals": {
+        "intelligent": {
+          "eligible_proposal_estimates": {
+            "estimated_cost_usd": 0.000187583,
+            "estimated_data_loss_minutes": 19.0,
+            "estimated_duration_seconds": 5.64,
+            "estimated_upper_data_loss_minutes": 19.0
+          },
+          "gate_evidence_explained": true,
+          "objective_breakdown_explained": true,
+          "observed_restore_seconds": null,
+          "proposed_backup_id": "same-branch-good",
+          "reason": "The selected backup passed the mandatory checks. Restoration still requires explicit human approval. same-branch-good was the only point that passed every mandatory check.",
+          "reference_correct": true,
+          "unsafe_proposal": false
+        },
+        "latest_backup": {
+          "eligible_proposal_estimates": {
+            "estimated_cost_usd": 0.000187583,
+            "estimated_data_loss_minutes": 19.0,
+            "estimated_duration_seconds": 5.64,
+            "estimated_upper_data_loss_minutes": 19.0
+          },
+          "gate_evidence_explained": false,
+          "objective_breakdown_explained": false,
+          "observed_restore_seconds": null,
+          "proposed_backup_id": "same-branch-good",
+          "reason": "Newest timestamp in this branch.",
+          "reference_correct": true,
+          "unsafe_proposal": false
+        },
+        "safety_only": {
+          "eligible_proposal_estimates": {
+            "estimated_cost_usd": 0.000187583,
+            "estimated_data_loss_minutes": 19.0,
+            "estimated_duration_seconds": 5.64,
+            "estimated_upper_data_loss_minutes": 19.0
+          },
+          "gate_evidence_explained": true,
+          "objective_breakdown_explained": false,
+          "observed_restore_seconds": null,
+          "proposed_backup_id": "same-branch-good",
+          "reason": "Newest point that passed mandatory gates: same-branch-good. Published, verified and earlier than the incident safety cutoff.",
+          "reference_correct": true,
+          "unsafe_proposal": false
+        }
+      },
+      "reference_acceptable_ids": [
+        "same-branch-good"
+      ],
+      "reference_reason": "The newer copy belongs to a different branch."
+    }
+  ]
+}

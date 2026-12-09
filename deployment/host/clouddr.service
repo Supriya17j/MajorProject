@@ -1,0 +1,31 @@
+[Unit]
+Description=CloudDR recovery console
+After=network-online.target
+Wants=network-online.target
+RequiresMountsFor=/var/lib/clouddr
+ConditionPathIsMountPoint=/var/lib/clouddr
+
+[Service]
+Type=simple
+User=clouddr
+Group=clouddr
+WorkingDirectory=/opt/clouddr/current
+EnvironmentFile=/etc/clouddr/clouddr.env
+Environment=PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 AWS_CONFIG_FILE=/dev/null AWS_SHARED_CREDENTIALS_FILE=/dev/null
+Environment=OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 BLIS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+UnsetEnvironment=AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SESSION_TOKEN AWS_PROFILE AWS_DEFAULT_PROFILE AWS_ROLE_ARN AWS_WEB_IDENTITY_TOKEN_FILE AWS_CONTAINER_CREDENTIALS_FULL_URI AWS_CONTAINER_CREDENTIALS_RELATIVE_URI AWS_ENDPOINT_URL AWS_ENDPOINT_URL_S3
+ExecStart=/opt/clouddr/current/.venv/bin/waitress-serve --listen=127.0.0.1:8080 --threads=2 --connection-limit=32 --backlog=32 --trusted-proxy=127.0.0.1 --trusted-proxy-count=1 --trusted-proxy-headers=x-forwarded-proto --max-request-body-size=1048576 --call clouddr.web:create_app
+Restart=on-failure
+RestartSec=4
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/clouddr
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

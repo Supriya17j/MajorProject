@@ -1,0 +1,11 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "WriteNewAndReadExactVersions",
+      "Effect": "Allow",
+      "Action": ["s3:PutObject", "s3:GetObjectVersion"],
+      "Resource": "${bucket_arn}/${prefix}/*"
+    }
+  ]
+}

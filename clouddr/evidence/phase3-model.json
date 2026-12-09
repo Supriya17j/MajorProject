@@ -1,0 +1,352 @@
+{
+  "calibration_quantile": 0.95,
+  "criteria": {
+    "calibration": "95th percentile on normal calibration only; strict greater-than flag",
+    "classification": "A high hybrid evidence band counts as flagged; review-only does not",
+    "hybrid_max_false_positive_rate": 0.15,
+    "hybrid_min_recall": 0.65,
+    "latency_scope": "One scoring decision including any model explanation, after feature extraction",
+    "selection": "Publish all three methods, every group, and every criterion even if a target is missed",
+    "target_scope": "Descriptive academic benchmark; deployment acceptance is separate"
+  },
+  "criteria_met": {
+    "hybrid_false_positive_rate": true,
+    "hybrid_recall": true
+  },
+  "dataset": "New independent synthetic paired file observations",
+  "dataset_version": "clouddr-snapshot-v3.1",
+  "features": [
+    "creation_fraction",
+    "deletion_fraction",
+    "rename_fraction",
+    "integrity_change_fraction",
+    "changed_file_fraction",
+    "modifications_per_minute",
+    "unexpected_extension_fraction",
+    "entropy_increase_fraction",
+    "mean_entropy_change",
+    "high_entropy_nonopaque_fraction",
+    "compressed_activity_fraction",
+    "opaque_activity_fraction",
+    "net_size_change_ratio",
+    "mean_relative_size_change"
+  ],
+  "groups": {
+    "benign_migration": {
+      "count": 20,
+      "flagged": {
+        "deterministic": 4,
+        "hybrid": 9,
+        "isolation_forest": 8,
+        "phase2_isolation_forest": 15
+      },
+      "label": "normal"
+    },
+    "compressed_exports": {
+      "count": 20,
+      "flagged": {
+        "deterministic": 0,
+        "hybrid": 0,
+        "isolation_forest": 1,
+        "phase2_isolation_forest": 2
+      },
+      "label": "normal"
+    },
+    "content_variance": {
+      "count": 20,
+      "flagged": {
+        "deterministic": 18,
+        "hybrid": 18,
+        "isolation_forest": 11,
+        "phase2_isolation_forest": 3
+      },
+      "label": "anomaly"
+    },
+    "deletion_cluster": {
+      "count": 20,
+      "flagged": {
+        "deterministic": 5,
+        "hybrid": 11,
+        "isolation_forest": 12,
+        "phase2_isolation_forest": 20
+      },
+      "label": "anomaly"
+    },
+    "legitimate_bulk_update": {
+      "count": 20,
+      "flagged": {
+        "deterministic": 0,
+        "hybrid": 0,
+        "isolation_forest": 0,
+        "phase2_isolation_forest": 4
+      },
+      "label": "normal"
+    },
+    "mixed_structural": {
+      "count": 20,
+      "flagged": {
+        "deterministic": 17,
+        "hybrid": 19,
+        "isolation_forest": 19,
+        "phase2_isolation_forest": 17
+      },
+      "label": "anomaly"
+    },
+    "opaque_encrypted_exports": {
+      "count": 20,
+      "flagged": {
+        "deterministic": 0,
+        "hybrid": 0,
+        "isolation_forest": 1,
+        "phase2_isolation_forest": 2
+      },
+      "label": "normal"
+    },
+    "ordinary": {
+      "count": 20,
+      "flagged": {
+        "deterministic": 0,
+        "hybrid": 0,
+        "isolation_forest": 0,
+        "phase2_isolation_forest": 0
+      },
+      "label": "normal"
+    },
+    "rename_burst": {
+      "count": 20,
+      "flagged": {
+        "deterministic": 10,
+        "hybrid": 15,
+        "isolation_forest": 15,
+        "phase2_isolation_forest": 8
+      },
+      "label": "anomaly"
+    },
+    "resource_spike": {
+      "count": 20,
+      "flagged": {
+        "deterministic": 0,
+        "hybrid": 0,
+        "isolation_forest": 0,
+        "phase2_isolation_forest": 2
+      },
+      "label": "normal"
+    },
+    "subtle_shift": {
+      "count": 20,
+      "flagged": {
+        "deterministic": 6,
+        "hybrid": 7,
+        "isolation_forest": 8,
+        "phase2_isolation_forest": 7
+      },
+      "label": "anomaly"
+    },
+    "unexpected_extension_burst": {
+      "count": 20,
+      "flagged": {
+        "deterministic": 16,
+        "hybrid": 17,
+        "isolation_forest": 17,
+        "phase2_isolation_forest": 10
+      },
+      "label": "anomaly"
+    }
+  },
+  "legacy_host_probe": {
+    "calibration_and_evaluation_stream_seed": 698521,
+    "calibration_rows": 60,
+    "held_out_anomalous": 48,
+    "held_out_normal": 96,
+    "legacy_auto_offset": -0.5,
+    "limitations": "No cloud unit mismatch or per-request refits replayed; those defects are verified in the archive source.",
+    "scope": "Synthetic score and threshold isolation probe; not the archived benchmark or deployed validation",
+    "scores": {
+      "legacy_display_ge_50": {
+        "confusion": {
+          "fn": 0,
+          "fp": 31,
+          "tn": 65,
+          "tp": 48
+        },
+        "metrics": {
+          "accuracy": 0.784722,
+          "f1": 0.755906,
+          "false_positive_rate": 0.322917,
+          "precision": 0.607595,
+          "recall": 1.0
+        }
+      },
+      "legacy_display_ge_75": {
+        "confusion": {
+          "fn": 3,
+          "fp": 14,
+          "tn": 82,
+          "tp": 45
+        },
+        "metrics": {
+          "accuracy": 0.881944,
+          "f1": 0.841121,
+          "false_positive_rate": 0.145833,
+          "precision": 0.762712,
+          "recall": 0.9375
+        }
+      },
+      "legacy_predict_flag": {
+        "confusion": {
+          "fn": 0,
+          "fp": 72,
+          "tn": 24,
+          "tp": 48
+        },
+        "metrics": {
+          "accuracy": 0.5,
+          "f1": 0.571429,
+          "false_positive_rate": 0.75,
+          "precision": 0.4,
+          "recall": 1.0
+        }
+      },
+      "separate_normal_calibration": {
+        "confusion": {
+          "fn": 8,
+          "fp": 9,
+          "tn": 87,
+          "tp": 40
+        },
+        "metrics": {
+          "accuracy": 0.881944,
+          "f1": 0.824742,
+          "false_positive_rate": 0.09375,
+          "precision": 0.816327,
+          "recall": 0.833333
+        }
+      }
+    },
+    "separate_cutoff": 0.65976591,
+    "training_rows": 100,
+    "training_seed": 531074,
+    "variables": [
+      "cpu",
+      "memory",
+      "disk",
+      "network_in",
+      "network_out",
+      "failed_logins",
+      "suspicious"
+    ]
+  },
+  "limitations": [
+    "Shared synthetic generator across independent partitions.",
+    "Opaque output-shaped fixtures contain inert bytes, not encrypted branch data.",
+    "The file metric benchmark excludes external telemetry to keep the methods comparable.",
+    "Model deviations indicate outside-normal-range features, not causal attributions."
+  ],
+  "model_seed": 2718,
+  "partitions": {
+    "calibration": {
+      "feature_sha256": "62bec6bd06ed8486f5b2cb9c600ef4413dccf4dbf256c3c1d011deebdcf8baca",
+      "rows": 60,
+      "seed": 913307,
+      "windows_per_group": 10
+    },
+    "held_out": {
+      "feature_sha256": "3457e349776b6cd17aef84798a3e8ddd5f68296a20e10119045648225d3a435e",
+      "rows": 240,
+      "seed": 217283,
+      "windows_per_group": 20
+    },
+    "training": {
+      "feature_sha256": "2dffdad9e9578ee98391c2289259e9281629ab1e2b82fa4b59cfdf34d332e1b3",
+      "rows": 96,
+      "seed": 384103,
+      "windows_per_group": 16
+    }
+  },
+  "policy_version": "snapshot-v3.1",
+  "protocol_sha256": "e7b32dfbe184504a63eda40a0874025ed0ae306fdc571776b249c49a8aca17a6",
+  "scikit_learn_version": "1.9.1",
+  "scores": {
+    "deterministic": {
+      "confusion": {
+        "fn": 48,
+        "fp": 4,
+        "tn": 116,
+        "tp": 72
+      },
+      "latency_ms": {
+        "median": 0.004938,
+        "p95": 0.008625,
+        "samples": 240
+      },
+      "metrics": {
+        "accuracy": 0.783333,
+        "f1": 0.734694,
+        "false_positive_rate": 0.033333,
+        "precision": 0.947368,
+        "recall": 0.6
+      }
+    },
+    "hybrid": {
+      "confusion": {
+        "fn": 33,
+        "fp": 9,
+        "tn": 111,
+        "tp": 87
+      },
+      "latency_ms": {
+        "median": 4.009938,
+        "p95": 5.215833,
+        "samples": 240
+      },
+      "metrics": {
+        "accuracy": 0.825,
+        "f1": 0.805556,
+        "false_positive_rate": 0.075,
+        "precision": 0.90625,
+        "recall": 0.725
+      }
+    },
+    "isolation_forest": {
+      "confusion": {
+        "fn": 38,
+        "fp": 10,
+        "tn": 110,
+        "tp": 82
+      },
+      "latency_ms": {
+        "median": 4.117833,
+        "p95": 5.284625,
+        "samples": 240
+      },
+      "metrics": {
+        "accuracy": 0.8,
+        "f1": 0.773585,
+        "false_positive_rate": 0.083333,
+        "precision": 0.891304,
+        "recall": 0.683333
+      }
+    },
+    "phase2_isolation_forest": {
+      "confusion": {
+        "fn": 55,
+        "fp": 25,
+        "tn": 95,
+        "tp": 65
+      },
+      "latency_ms": {
+        "median": 4.131125,
+        "p95": 5.346708,
+        "samples": 240
+      },
+      "metrics": {
+        "accuracy": 0.666667,
+        "f1": 0.619048,
+        "false_positive_rate": 0.208333,
+        "precision": 0.722222,
+        "recall": 0.541667
+      }
+    }
+  },
+  "threshold": 0.52714115
+}

@@ -1,0 +1,13 @@
+# Format examples only. Never load this file as an account plan.
+# See AWS_PREFLIGHT_REPORT.md for the verified account, candidate AMI and proposed bucket.
+account_id            = "000000000000"
+region                = "us-east-1"
+availability_zone     = "us-east-1a"
+ubuntu_ami_id         = "ami-00000000000000000"
+bucket_name           = "replace-with-approved-unique-bucket"
+workload_prefix       = "clouddr-demo"
+https_client_cidrs    = ["192.0.2.50/32"]
+public_review_https   = false
+acceptance_run_id     = "0000000000000000"
+# verifier_operator_arn = "arn:aws:iam::000000000000:user/REPLACE-WITH-APPROVED-VERIFIER"
+# bootstrap_key_name = "existing-operator-public-key"

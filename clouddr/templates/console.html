@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  {% set titles = {'dashboard': 'Dashboard', 'risk': 'Risk analysis', 'ai': 'AI detection', 'recovery': 'Backup & recovery', 'results': 'Recovery results', 'practice': 'Practice Files'} %}
+  <title>{{ titles[page] }} · CloudDR</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='console.css') }}">
+  {% if page == 'dashboard' %}<script src="{{ url_for('static', filename='overview.js') }}" defer></script>{% endif %}
+  <script src="{{ url_for('static', filename='console.js') }}" defer></script>
+  {% if page == 'practice' %}<script src="{{ url_for('static', filename='practice.js') }}" defer></script>{% endif %}
+</head>
+<body data-page="{{ page }}" data-role="{{ user.role }}">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">CD</span><span>CloudDR</span></div>
+      <nav aria-label="Main menu">
+        {% for id, href in [('dashboard', '/'), ('risk', '/risk-analysis'), ('ai', '/ai-detection'), ('recovery', '/recovery'), ('results', '/recovery-results')] %}
+        <a href="{{ href }}"{% if page == id %} aria-current="page"{% endif %}>{{ titles[id] }}</a>
+        {% endfor %}
+        {% if practice_access %}<a href="{{ url_for('practice_page') }}"{% if page == 'practice' %} aria-current="page"{% endif %}>Practice Files</a>{% endif %}
+      </nav>
+      <div class="sidebar-account">
+        <div class="account-summary"><strong>{{ user.username }}</strong><span>{{ user.role | replace('_', ' ') | capitalize }}</span></div>
+        <form method="post" action="/logout">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <button type="submit" class="sign-out">Sign out</button>
+        </form>
+      </div>
+    </aside>
+    <main id="main-content" class="main-content">
+      <div class="page-head">
+        <h1>{{ titles[page] }}</h1>
+        <button type="button" data-refresh>Refresh status</button>
+      </div>
+      <p id="demo-notice" class="notice" hidden>Demo environment. Recovery actions apply to this isolated dataset.</p>
+      <p id="notice" class="notice" role="status" aria-live="polite" hidden></p>
+
+      {% if page == 'practice' %}
+      <section id="practice-runs" class="panel" data-actor="{{ user.username }}">
+        <h2>Practice runs</h2>
+        <p class="hint">Each run has its own synthetic files, backups and recovery history. The existing branches are separate.</p>
+        <div class="practice-controls">
+          <label>Open a practice run<select id="practice-run-select"></select></label>
+          <button type="button" id="practice-start" class="primary" hidden>Start new practice run</button>
+        </div>
+      </section>
+      <div id="practice-workspace" hidden>
+        <section class="panel">
+          <h2>What to do next</h2>
+          <p id="practice-next"></p>
+          <div id="practice-actions" class="entry-actions"></div>
+        </section>
+        <div class="panel-grid">
+          <section class="panel">
+            <h2>Source files</h2>
+            <p class="hint">Choose a file to inspect its contents and byte fingerprint.</p>
+            <label>Practice source file<select id="practice-file-select"></select></label>
+            <div id="practice-file"></div>
+            <form id="practice-edit" class="form-stack" hidden>
+              <label>Practice file name<input name="name" required maxlength="36" placeholder="student-example.txt"></label>
+              <label>Plain text<textarea name="content" rows="4" required maxlength="2048"></textarea></label>
+              <p class="hint">Create or edit your own student-name.txt files, up to 2 KiB each.</p>
+              <button type="submit">Save practice file</button>
+            </form>
+          </section>
+          <section class="panel">
+            <h2>What CloudDR observed</h2>
+            <div id="practice-evidence"></div>
+          </section>
+        </div>
+        <section class="panel">
+          <h2>Backups and manifests</h2>
+          <div id="practice-backups"></div>
+          <label>Backup manifest<select id="practice-manifest-select"></select></label>
+          <div id="practice-manifest"></div>
+        </section>
+        <section class="panel">
+          <h2>Incident and recovery</h2>
+          <div id="practice-plan"></div>
+        </section>
+        <section class="panel">
+          <h2>Compare file contents</h2>
+          <p class="hint">Choose a file from the selected manifest. CloudDR reads its recorded version from storage and checks it against the manifest.</p>
+          <form id="practice-compare" class="form-stack">
+            <div class="field-grid">
+              <label>Manifest file<select name="file" required></select></label>
+              <label>Verified stage or restore<select name="plan"></select></label>
+            </div>
+            <button type="submit">Verify and compare file</button>
+          </form>
+          <div id="practice-comparison"></div>
+        </section>
+      </div>
+      {% elif page == 'dashboard' %}
+      <div id="alert-summary" class="notice alert-summary" role="status" aria-live="polite" hidden>
+        <p id="alert-summary-text"></p>
+        <button id="show-alerts" type="button">View alerts</button>
+      </div>
+      <div class="tab-list" role="tablist" aria-label="Dashboard views">
+        {% for tab in ['Overview', 'Telemetry', 'Decisions', 'Agents', 'Alerts', 'Audit'] %}
+        <button type="button" role="tab" id="tab-{{ loop.index }}" aria-controls="dashboard-{{ loop.index }}"
+                aria-selected="{{ 'true' if loop.first else 'false' }}" tabindex="{{ '0' if loop.first else '-1' }}">{{ tab }}</button>
+        {% endfor %}
+      </div>
+      <section class="tab-panel" role="tabpanel" id="dashboard-1" aria-labelledby="tab-1" tabindex="0">
+        <div class="metric-grid" id="overview-metrics" aria-label="Recorded dashboard summary"></div>
+        <div class="panel-grid overview-charts">
+          <section class="panel" aria-labelledby="overview-risk-title">
+            <h2 id="overview-risk-title">Branch risk</h2>
+            <p class="hint">Latest saved score out of 100. Freshness is checked at refresh.</p>
+            <div id="overview-risk"></div>
+          </section>
+          <section class="panel" aria-labelledby="overview-backups-title">
+            <h2 id="overview-backups-title">Backups by branch</h2>
+            <p class="hint">All recorded backup catalog entries, across statuses.</p>
+            <div id="overview-backups"></div>
+          </section>
+          <section class="panel" aria-labelledby="overview-telemetry-title">
+            <h2 id="overview-telemetry-title">System telemetry history</h2>
+            <p class="hint" id="overview-telemetry-note">Saved host readings from branch collections.</p>
+            <label class="overview-branch" for="overview-branch">Branch</label>
+            <select id="overview-branch"></select>
+            <div id="overview-trend"></div>
+          </section>
+          <section class="panel" aria-labelledby="overview-recovery-title">
+            <h2 id="overview-recovery-title">Recovery results and plan status</h2>
+            <p class="hint">Status of the last 35 recorded plans at most. Restored and Failed are final restore outcomes.</p>
+            <div id="overview-recovery"></div>
+          </section>
+        </div>
+        <section class="panel">
+          <h2>Recent recovery decisions</h2>
+          <div id="recent-decisions"><p class="empty">Loading decisions…</p></div>
+        </section>
+      </section>
+      <section class="tab-panel" role="tabpanel" id="dashboard-2" aria-labelledby="tab-2" tabindex="0" hidden>
+        <section class="panel"><h2>Recorded telemetry</h2><div id="dashboard-telemetry"></div></section>
+      </section>
+      <section class="tab-panel" role="tabpanel" id="dashboard-3" aria-labelledby="tab-3" tabindex="0" hidden>
+        <section class="panel"><h2>Recovery plans</h2><div id="dashboard-decisions"></div></section>
+      </section>
+      <section class="tab-panel" role="tabpanel" id="dashboard-4" aria-labelledby="tab-4" tabindex="0" hidden>
+        <section class="panel"><h2>Logical agent roles</h2><p class="hint">These roles carry out deterministic workflow responsibilities inside the application.</p><div id="dashboard-agents"></div></section>
+        <section class="panel"><h2>Recent Backup Agent decisions</h2><div id="dashboard-backup-decisions"></div></section>
+      </section>
+      <section class="tab-panel" role="tabpanel" id="dashboard-5" aria-labelledby="tab-5" tabindex="0" hidden>
+        <section class="panel"><h2>Recorded alerts</h2><div id="dashboard-alerts"></div></section>
+      </section>
+      <section class="tab-panel" role="tabpanel" id="dashboard-6" aria-labelledby="tab-6" tabindex="0" hidden>
+        <section class="panel"><h2>Recent audit events</h2><div id="dashboard-audit"></div></section>
+      </section>
+
+      {% elif page == 'risk' %}
+      <div class="panel-grid">
+        <section class="panel">
+          <h2>Latest recorded telemetry</h2>
+          <div id="risk-telemetry"><p class="empty">Loading telemetry…</p></div>
+          <form class="form-stack" id="collect-form" hidden>
+            <label>Branch<select name="branch" data-branch-select required></select></label>
+            <button type="submit">Collect telemetry</button>
+          </form>
+        </section>
+        <section class="panel">
+          <h2>Branch incidents</h2>
+          <div id="risk-incidents"><p class="empty">Loading incidents…</p></div>
+        </section>
+      </div>
+      <section class="panel">
+        <h2>Analyze cyber telemetry CSV</h2>
+        <p id="csv-unavailable" class="empty" hidden>CSV analysis is available to operators.</p>
+        <form class="form-stack" id="csv-form" hidden>
+          <label>Record signal for a branch (optional)<select name="branch" data-branch-select data-branch-optional></select></label>
+          <label>Telemetry file, up to 1,000 KiB<input name="cyber_csv" type="file" accept=".csv,text/csv" required></label>
+          <button type="submit">Analyze file</button>
+        </form>
+        <div id="csv-analysis" class="analysis-output" aria-live="polite"></div>
+      </section>
+
+      {% elif page == 'ai' %}
+      <div class="panel-grid">
+        <section class="panel">
+          <h2>File activity evidence</h2>
+          <div id="ai-evidence"><p class="empty">Loading evidence…</p></div>
+          <p class="hint">An anomaly score indicates unusual activity. Review the measured features alongside the branch’s incident timeline.</p>
+        </section>
+        <section class="panel">
+          <h2>Detector comparison</h2>
+          <div id="ai-evaluation"><p class="empty">Loading evaluation…</p></div>
+        </section>
+      </div>
+
+      {% elif page == 'recovery' %}
+      <div class="panel-grid">
+        <section class="panel">
+          <h2>Create a branch backup</h2>
+          <p id="backup-unavailable" class="empty" hidden>Your role has read-only access to backups.</p>
+          <form id="backup-form" class="form-stack" hidden>
+            <label>Branch<select name="branch" data-branch-select required></select></label>
+            <p id="backup-branch-advice" class="hint" aria-live="polite" hidden></p>
+            <button class="primary" type="submit">Create backup</button>
+          </form>
+        </section>
+        <section class="panel">
+          <h2>Record an incident</h2>
+          <p id="incident-unavailable" class="empty" hidden>Your role has read-only access to incidents.</p>
+          <form id="incident-form" class="form-stack" hidden>
+            <div class="field-grid">
+              <label>Branch<select name="branch" data-branch-select required></select></label>
+              <label>Incident type<select name="kind" id="incident-kinds" required></select></label>
+            </div>
+            <div class="field-grid">
+              <label>Earliest likely start (IST)<input type="datetime-local" step="1" name="earliest_at" required></label>
+              <label>Latest likely start (IST) <span class="hint">(optional)</span><input type="datetime-local" step="1" name="latest_at"></label>
+            </div>
+            <p class="hint">Enter Indian Standard Time (Asia/Kolkata). CloudDR converts it to UTC for storage.</p>
+            <button type="submit">Record incident</button>
+          </form>
+        </section>
+      </div>
+      <div class="panel-grid">
+        <section class="panel">
+          <h2>Assess recovery</h2>
+          <p id="assess-unavailable" class="empty" hidden>Your role has read-only access to assessments.</p>
+          <form id="assess-form" class="form-stack" hidden>
+            <label>Incident<select name="incident_id" id="assessment-incident" required></select></label>
+            <label hidden>Ranking preference<select name="profile" id="ranking-profile" disabled></select></label>
+            <p class="hint">The plan assigns a separate restore directory. Restoration requires approval after staging.</p>
+            <button class="primary" type="submit">Assess recovery points</button>
+          </form>
+        </section>
+        <section class="panel">
+          <h2>Backups</h2>
+          <div id="recovery-backups"><p class="empty">Loading backups…</p></div>
+        </section>
+      </div>
+      <section class="panel">
+        <h2>Backup Agent decisions</h2>
+        <div id="recovery-backup-decisions"><p class="empty">Loading backup decisions…</p></div>
+      </section>
+      <section class="panel">
+        <h2>Recovery Agent plans</h2>
+        <div id="recovery-plans"><p class="empty">Loading plans…</p></div>
+      </section>
+
+      {% elif page == 'results' %}
+      <section class="panel">
+        <h2>Recorded recovery results</h2>
+        <div id="recovery-results"><p class="empty">Loading results…</p></div>
+      </section>
+      <section class="panel" id="recovery-comparison-panel" hidden>
+        <h2>Recovery policy comparison</h2>
+        <div id="recovery-comparison"></div>
+      </section>
+      {% endif %}
+    </main>
+  </div>
+</body>
+</html>

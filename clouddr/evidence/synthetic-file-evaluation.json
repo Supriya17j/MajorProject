@@ -1,0 +1,69 @@
+{
+  "calibration_count": 60,
+  "confusion": {
+    "fn": 42,
+    "fp": 5,
+    "tn": 67,
+    "tp": 12
+  },
+  "dataset": "Synthetic paired snapshots only",
+  "features": [
+    "added_rate",
+    "deleted_rate",
+    "modified_rate",
+    "renamed_rate",
+    "high_entropy_noncompressed_rate",
+    "compressed_change_rate",
+    "byte_growth_ratio"
+  ],
+  "groups": {
+    "bulk_content_change": {
+      "anomalous_label": true,
+      "count": 18,
+      "flagged": 2
+    },
+    "bulk_mix": {
+      "anomalous_label": true,
+      "count": 18,
+      "flagged": 9
+    },
+    "bulk_rename": {
+      "anomalous_label": true,
+      "count": 18,
+      "flagged": 1
+    },
+    "legitimate_archive": {
+      "anomalous_label": false,
+      "count": 24,
+      "flagged": 2
+    },
+    "normal_spike": {
+      "anomalous_label": false,
+      "count": 24,
+      "flagged": 3
+    },
+    "ordinary": {
+      "anomalous_label": false,
+      "count": 24,
+      "flagged": 0
+    }
+  },
+  "heldout_count": 126,
+  "metrics": {
+    "accuracy": 0.626984,
+    "f1": 0.338028,
+    "false_positive_rate": 0.069444,
+    "precision": 0.705882,
+    "recall": 0.222222
+  },
+  "normal_calibration_quantile": 0.95,
+  "scikit_learn_version": "1.9.1",
+  "seeds": {
+    "calibration": 26209,
+    "heldout": 79043,
+    "model": 42,
+    "training": 8581
+  },
+  "threshold": 0.56468071,
+  "training_count": 72
+}

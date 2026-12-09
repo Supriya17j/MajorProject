@@ -1,0 +1,27 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "InspectApprovedBucketConfiguration",
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetBucketLocation", "s3:GetBucketVersioning", "s3:GetEncryptionConfiguration",
+        "s3:GetBucketPublicAccessBlock", "s3:GetBucketOwnershipControls"
+      ],
+      "Resource": "${bucket_arn}"
+    },
+    {
+      "Sid": "InspectOneAcceptanceRun",
+      "Effect": "Allow",
+      "Action": ["s3:ListBucketVersions"],
+      "Resource": "${bucket_arn}",
+      "Condition": {"StringEquals": {"s3:prefix": "${run_prefix}/"}}
+    },
+    {
+      "Sid": "ReadOnlyExactVersionsForOneRun",
+      "Effect": "Allow",
+      "Action": ["s3:GetObjectVersion"],
+      "Resource": "${bucket_arn}/${run_prefix}/*"
+    }
+  ]
+}
