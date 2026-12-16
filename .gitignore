@@ -1,14 +1,29 @@
+# Python
 .venv/
-.env
-.env.*
-!.env.example
+venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .coverage
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Runtime and generated data
 runtime/
 .clouddr/
+data/
+logs/
+*.log
 *.sqlite*
 *.db
 *.db-*
-*.log
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
